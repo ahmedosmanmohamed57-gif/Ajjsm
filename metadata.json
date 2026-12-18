@@ -1,0 +1,6 @@
+{
+  "name": "Lovely Answer AI",
+  "description": "App af Soomaali ah oo bixiya jawaabo jacayl oo macaan, waali ah, ama qosol leh marka la geliyo qoraal ama screenshot chat-ka ah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

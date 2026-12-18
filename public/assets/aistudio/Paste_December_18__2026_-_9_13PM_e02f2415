@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<title>Lovely Answer AI</title>
+<meta name="claude:search" content="Lovely Answer AI waa app af Soomaali ah oo jawaabo macaan iyo jacayl bixiya. Waxaad geli kartaa sawirka chat-ka (screenshot) ama qoraal, app-ku wuxuu soo bandhigaa jawaab jacayl oo aad u waali ah. Wuxuu leeyahay muuqaal mugdi ah iyo midab purple ah.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#10111f;--card:#1f2240;--card2:#353a5c;--tx:#fff;--mut:#b7bad3;--ac:#a78bfa;--ac2:#c4b5fd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f1fb;--card:#fff;--card2:#e7e3f7;--tx:#1b1b32;--mut:#5d5f80;--ac:#7c5cf0;--ac2:#6a49e0}}
+:root[data-theme="dark"]{--bg:#10111f;--card:#1f2240;--card2:#353a5c;--tx:#fff;--mut:#b7bad3;--ac:#a78bfa;--ac2:#c4b5fd}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{max-width:480px;margin:0 auto;padding:16px 16px 70px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px}
+.logo i{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4b3b8f,#2a2250);display:grid;place-items:center;font-style:normal}
+.login{background:#fff;color:#111;border:0;border-radius:99px;padding:10px 22px;font-weight:700;font-size:16px}
+h1{text-align:center;font-size:30px;margin:28px 0 6px}h2.s{text-align:center;color:var(--ac2);font-size:28px;margin:0 0 8px}
+.sub{text-align:center;color:var(--mut);margin:0 0 22px}
+.box{background:var(--card);border-radius:26px;padding:20px}
+.box h3{margin:0 0 14px;font-size:20px}
+textarea{width:100%;min-height:70px;resize:vertical;background:var(--card2);color:var(--tx);border:0;border-radius:18px;padding:16px;font:inherit;outline:0}
+textarea::placeholder{color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.clip{background:none;border:0;color:var(--ac);font-size:26px;padding:6px}
+.ask{background:var(--ac);color:#fff;border:0;border-radius:99px;padding:13px 24px;font-weight:700;font-size:17px}
+.ask:disabled{opacity:.6}
+.thumb{display:none;margin-top:12px;position:relative}.thumb img{width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:var(--card2)}
+.thumb button{position:absolute;top:6px;right:6px;border:0;border-radius:50%;width:30px;height:30px;background:#000a;color:#fff}
+.q{font-size:19px;font-weight:700;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:var(--card);border:1.5px solid var(--card2);border-radius:20px;padding:16px;text-align:left;color:var(--tx);font:inherit;outline:0;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.tile.on{border-color:var(--ac);background:linear-gradient(160deg,rgba(167,139,250,.16),var(--card))}
+.tile.on::after{content:"";position:absolute;top:14px;right:14px;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.tile .ic{width:42px;height:42px;border-radius:12px;background:rgba(167,139,250,.16);color:var(--ac);display:grid;place-items:center}
+.tile .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-size:16px;line-height:1.25;margin:0}.tile span{color:var(--mut);font-size:13px;line-height:1.35;margin-top:-8px}
+.res{display:none;margin-top:20px;background:linear-gradient(135deg,#3b2a7a,#6d3a8f);color:#fff;border-radius:22px;padding:18px}
+.res small{opacity:.8}.res p{font-size:18px;line-height:1.5;margin:8px 0 14px;white-space:pre-wrap}
+.res button{background:#fff3;border:0;color:#fff;border-radius:99px;padding:9px 18px;font:inherit;font-weight:600;margin-right:6px}
+.err{color:#ff8a8a;text-align:center;margin-top:12px;display:none}
+.hist .it{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}.hist .it small{color:var(--mut)}
+.view{display:none}.view.on{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);display:flex;justify-content:center;padding:0 16px env(safe-area-inset-bottom,0px)}
+nav div{display:flex;max-width:480px;width:100%;border-top:1.5px solid var(--card2)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 0 12px;display:grid;place-items:center}
+nav button.on{color:var(--ac2)}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+select{width:100%;padding:14px;border-radius:14px;border:0;background:var(--card2);color:var(--tx);font:inherit}
+.ch{display:flex;align-items:center;gap:12px;padding:14px 0;margin-top:14px;border-bottom:1px solid var(--card2)}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#6d3a8f);display:grid;place-items:center;color:#fff}
+.av svg,.cs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ch b{display:block;font-size:16px}.ch small{color:#4ade80;font-size:12px}
+.ch button{margin-left:auto;background:var(--card);border:0;color:var(--mut);border-radius:99px;padding:8px 14px;font:inherit;font-size:13px}
+#msgs{display:flex;flex-direction:column;gap:10px;padding:16px 0 140px;min-height:50vh}
+.m{max-width:84%;padding:11px 15px;border-radius:18px;line-height:1.5;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{background:none;border:1.5px solid var(--card2);color:var(--ac2);border-radius:99px;padding:9px 14px;font:inherit;font-size:14px}
+.cbar{position:fixed;left:0;right:0;bottom:calc(50px + env(safe-area-inset-bottom,0px));padding:10px 16px;background:var(--bg);display:flex;justify-content:center}
+.cbar .in{display:flex;flex-direction:column;gap:8px;max-width:480px;width:100%}
+.pill{display:flex;align-items:flex-end;gap:2px;background:var(--card);border:1.5px solid var(--card2);border-radius:26px;padding:5px}
+.pill textarea{flex:1;width:auto;min-width:0;min-height:40px;max-height:120px;resize:none;background:transparent;border-radius:0;padding:10px 6px;line-height:1.35;margin:0}
+.ca{width:40px;height:40px;flex:none;border:0;background:none;color:var(--mut);display:grid;place-items:center}
+.ca svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cs{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center}
+.cs:disabled{opacity:.5}
+.cth{display:none;position:relative;width:72px;margin-left:6px}.cth img{width:72px;height:72px;object-fit:cover;border-radius:12px;display:block}
+.cth button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border:0;border-radius:50%;background:#000c;color:#fff;font-size:11px}
+
+/* Lovely premium refresh */
+:root{--ac:#9b75ff;--ac2:#c9b7ff;--card:#1c1b35;--card2:#302b50;--bg:#0c0b18;--mut:#b8b3d0}
+body{background:radial-gradient(ellipse at 15% 0%,rgba(112,73,190,.22),transparent 42%),var(--bg);letter-spacing:.05px}
+.app{padding-top:22px;padding-bottom:100px}
+.top{padding:5px 2px 12px}.logo{font-size:19px;letter-spacing:-.4px}.logo i{box-shadow:0 7px 24px #8b5cf655;border:1px solid #ffffff20;background:linear-gradient(145deg,#a27aff,#5334a2)}
+.login{background:var(--card);color:var(--ac2);border:1px solid var(--card2);padding:10px 15px;font-size:13px}
+h1{font-size:29px;letter-spacing:-1px;margin-top:30px}h2.s{font-size:25px;letter-spacing:-.7px}.sub{line-height:1.55}
+.box{border:1px solid #ffffff12;box-shadow:0 18px 45px #0002;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--card) 82%,#7954d9));border-radius:25px;padding:19px}
+textarea{border:1px solid #ffffff12;transition:border-color .2s,box-shadow .2s}textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px #9b75ff20}
+.ask{background:linear-gradient(120deg,#8c62f4,#b06be8);box-shadow:0 7px 20px #8c62f433;transition:transform .15s,filter .15s}.ask:active,.tile:active{transform:scale(.98)}
+.tile{min-height:145px;border-color:#ffffff12;background:linear-gradient(145deg,var(--card),#211d3b);box-shadow:0 8px 24px #0002}.tile.on{border-color:var(--ac);box-shadow:0 8px 25px #8c62f422}.tile .ic{background:linear-gradient(145deg,#a27aff30,#7549cf22);border:1px solid #a27aff20}
+.res{box-shadow:0 12px 30px #5b338833;border:1px solid #ffffff20;background:linear-gradient(135deg,#49318f,#7b438f)}
+nav{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(18px);border-top:1px solid #ffffff10}nav div{border:0}nav button{padding:13px 0 14px;gap:4px}nav button.on{color:var(--ac2)}
+.hist .it{border:1px solid #ffffff12;line-height:1.5;overflow-wrap:anywhere}.ch{border-bottom-color:#ffffff15}.av{box-shadow:0 5px 18px #8c62f433}
+.cbar{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px)}.pill{box-shadow:0 8px 28px #0003;border-color:#ffffff20}.m{box-shadow:0 4px 14px #0002}
+#clearHist{font-size:15px}.view{animation:fadeIn .22s ease}@keyframes fadeIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(min-width:520px){body{padding:18px 0}.app{border:1px solid #ffffff12;border-radius:30px;min-height:calc(100vh - 36px);box-shadow:0 25px 80px #0004}}
+:root[data-theme="light"]{--bg:#f4f1fc;--card:#fff;--card2:#e7e1f4;--tx:#211b35;--mut:#6e6684;--ac:#7953db;--ac2:#7651d3}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 15% 0%,#e7dcff,transparent 42%),var(--bg)}
+:root[data-theme="light"] .tile{background:linear-gradient(145deg,#fff,#f2edff)}
+:root[data-theme="light"] .box{background:linear-gradient(145deg,#fff,#f4efff);border-color:#6d4ab51a}
+.auto{margin-bottom:6px}
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sw-row b{display:block;font-size:16px}.sw-row span{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.sw{flex:none;width:58px;height:34px;border-radius:99px;border:0;background:var(--card2);position:relative;transition:background .2s;padding:0}
+.sw i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--ac)}.sw[aria-checked="true"] i{transform:translateX(24px)}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.acts button{background:var(--card2);color:var(--tx);border:1px solid #ffffff12;border-radius:16px;padding:14px;font:inherit;font-weight:600}
+.hint{color:var(--mut);font-size:12.5px;line-height:1.5;margin:12px 0 0}
+#lvChips button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+#ov{display:none}#ov.on{display:block}
+.ovp{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:#1d1840;border:1px solid rgba(155,117,255,.45);font-size:13px;color:#e4d9ff;white-space:nowrap;box-shadow:0 8px 24px #0006}
+.ovp i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.ovp i{animation:none}}
+.ovb{position:fixed;right:14px;top:42%;z-index:60;width:60px;height:60px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:linear-gradient(145deg,#a27aff,#5334a2);box-shadow:0 0 0 6px rgba(155,117,255,.22),0 10px 30px rgba(0,0,0,.5)}
+.ovb svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ovb b{position:absolute;right:-4px;bottom:-4px;padding:2px 6px;border-radius:99px;background:#22c55e;color:#052e16;font-size:10px;font-weight:800}
+.ovt{position:fixed;right:88px;top:calc(42% + 12px);z-index:60;padding:9px 14px;border-radius:14px;background:#1c1b35;border:1px solid #ffffff24;font-size:12px;color:#e4d9ff}
+.ovc{display:none;position:fixed;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:70;max-width:456px;margin:0 auto;padding:16px;border-radius:24px;background:#1c1b35;border:1px solid #ffffff24;box-shadow:0 18px 45px #0008;color:#fff}.ovc.on{display:block}
+.ovh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.ovh b{color:#e4d9ff;font-size:16px}
+.ovh button{width:44px;height:44px;margin:-8px -8px -8px 0;border:0;background:none;color:#b8b3d0;font-size:20px}
+.ovl{display:flex;gap:8px;margin-bottom:12px}.ovl button{flex:1;height:44px;border-radius:99px;background:none;border:1px solid #ffffff4d;color:#e4d9ff;font:inherit;font-size:14px;font-weight:600}.ovl button.on{background:#6d4ae0;border-color:#6d4ae0;color:#fff}
+.ovr{padding:16px;border-radius:18px;background:linear-gradient(135deg,#49318f,#7b438f);font-size:17px;line-height:1.5;color:#fff}
+.ova{display:flex;gap:10px;margin-top:12px}.ova button{flex:1;height:48px;border-radius:99px;font:inherit;font-size:16px;font-weight:700;border:1px solid #ffffff4d;background:none;color:#e4d9ff}.ova button.pr{background:#fff;color:#1c1b35;border-color:#fff}
+#ov{pointer-events:none}
+.ovp{top:calc(8px + env(safe-area-inset-top,0px));padding:5px 11px;font-size:12px;pointer-events:none;opacity:.92}
+body.ovon .app{padding-top:52px}
+.ovb{width:52px;height:52px;left:auto;right:10px;top:62%;opacity:.82;touch-action:none;pointer-events:auto;cursor:grab}.ovb svg{width:24px;height:24px}
+.ovt{pointer-events:none;top:calc(62% + 8px);right:72px}
+.ovc{pointer-events:auto;left:12px;right:auto;width:min(320px,calc(100% - 24px));max-width:none;margin:0;padding:14px;background:rgba(28,27,53,.94)}
+.ovc.r{left:auto;right:12px}.ovc.top{bottom:auto;top:calc(56px + env(safe-area-inset-top,0px))}
+.ovh{justify-content:flex-start}.ovh b{margin-right:auto}.ovh button{margin:-8px 0 -8px 0}.ovh #ovx{margin-right:-8px}
+.ovr{font-size:16px;padding:14px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="logo"><i>💜</i>Lovely Answer AI</div><button class="login" id="themeBtn" type="button" aria-label="Beddel muuqaalka">☀️ / 🌙</button></div>
+
+<div class="view on" id="v-home">
+<h1>Salaan, Lovely! ✨</h1>
+<h2 class="s">Sideen kaa caawin karaa maanta?</h2>
+<p class="sub">Kaaliyahaaga AI ee caqliga leh waa halkan.</p>
+<div class="box">
+<h3>Weydii Lovely wax kasta...</h3>
+<textarea id="q" placeholder="Halkan ku qor su’aashaada..."></textarea>
+<div class="thumb" id="th"><img id="im" alt="sawir"><button type="button" id="rm">✕</button></div>
+<div class="row"><button class="clip" type="button" id="clip" title="Geli sawirka chat-ka">📎</button><button class="ask" id="ask" type="button">Weydii AI ➤</button></div>
+<input type="file" id="f" accept="image/*" hidden>
+</div>
+<div class="err" id="err"></div>
+<div class="res" id="res"><small>💌 Jawaabta Lovely</small><p id="rt"></p><button type="button" id="cp">Koobi</button><button type="button" id="rg">Mid kale</button></div>
+<div class="q">Akhrinta chat-ka</div>
+<div class="box auto">
+<div class="sw-row"><div><b>Akhri chat-ka si toos ah</b><span id="swTxt">Off · waa joojisan yahay</span></div><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Akhrinta chat-ka On/Off"><i></i></button></div>
+<div class="acts"><button type="button" id="shot">📱 Geli screenshot-ka chat-ka</button><button type="button" id="cap" hidden>🖥️ Qaad shaashadda hadda</button></div>
+<p class="hint" id="swHint">Marka aad On gasho, screenshot-ka markaad dooratid isla markiiba waa la akhriyaa, jawaabna waa soo baxaysaa.</p>
+</div>
+<div class="q">Qaabka jawaabta</div>
+<div class="chips" id="lvChips"><button type="button" data-l="macaan">Macaan 🌸</button><button type="button" data-l="waali">Waali 🔥</button><button type="button" data-l="qosol">Qosol 😂</button></div>
+</div>
+
+<div class="view" id="v-chat">
+<div class="ch"><div class="av"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div><b>Lovely</b><small>● Online</small></div><button type="button" id="cc">Nadiifi</button></div>
+<div id="msgs"></div>
+<div class="cbar"><div class="in"><div class="cth" id="cth"><img id="cim" alt="sawir"><button type="button" id="crm">✕</button></div><div class="pill"><button class="ca" id="ca" type="button" aria-label="Geli sawir"><svg viewBox="0 0 24 24"><path d="M20 11.500l-8 8a5 5 0 0 1-7-7l8.500-8.500a3.500 3.500 0 0 1 5 5L10 17.500a2 2 0 0 1-3-3l7.500-7.500"/></svg></button><textarea id="ci" rows="1" placeholder="Qor fariin ama geli sawir..."></textarea><button class="cs" id="cs" type="button" aria-label="Dir"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><input type="file" id="cf" accept="image/*" hidden></div></div>
+</div>
+
+<div class="view hist" id="v-hist"><h1>Taariikh</h1><div id="hl"><p class="sub">Weli jawaab ma jirto.</p></div></div>
+
+<div class="view" id="v-set"><h1>Dejinta</h1><div class="box"><h3>Heerka jawaabta jacaylka</h3>
+<select id="lv"><option value="macaan">Macaan oo naxariis leh 🌸</option><option value="waali" selected>Aad u waali ah (waalan jacayl) 🔥</option><option value="qosol">Jacayl qosol leh 😂</option></select></div><div class="box" style="margin-top:14px"><h3>Muuqaalka</h3><select id="themeSelect"><option value="dark">Mugdi 🌙</option><option value="light">Iftiin ☀️</option><option value="auto">Otomaatig</option></select></div><div class="box" style="margin-top:14px"><h3>Taariikhda</h3><button type="button" class="ask" id="clearHist" style="width:100%">Tirtir taariikhda</button></div></div>
+</div>
+
+<div id="ov"><div class="ovp"><i></i>Lovely On · fiirinaya</div><div class="ovt" id="ovt">Taabo si aad jawaab u hesho</div><button type="button" class="ovb" id="ovb" aria-label="Lovely On, taabo si aad jawaab u hesho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>ON</b></button>
+<div class="ovc" id="ovc"><div class="ovh"><b>Jawaabta Lovely</b><button type="button" id="ovx" aria-label="Xidh">✕</button></div><div class="ovl" id="ovl"><button type="button" data-l="macaan">Macaan</button><button type="button" data-l="waali" class="on">Waali</button><button type="button" data-l="qosol">Qosol</button></div><div class="ovr" id="ovr"></div><div class="ova"><button type="button" class="pr" id="ovcp">Koobi</button><button type="button" id="ovmk">Mid kale</button></div></div></div>
+<nav><div>
+<button class="on" data-v="home" type="button" aria-label="Hoy"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 3.5l8 7V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg></button>
+<button data-v="home2" type="button" aria-label="Sheeko"><svg viewBox="0 0 24 24"><path d="M12 3.5c-4.7 0-8.5 3.3-8.5 7.4 0 1.7.7 3.300 1.800 4.500L4.500 20l4.300-1.500c1 .3 2 .4 3.200.4 4.700 0 8.500-3.300 8.500-7.400S16.700 3.500 12 3.500z"/></svg></button>
+<button data-v="hist" type="button" aria-label="Taariikh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l2.500 2"/></svg></button>
+<button data-v="set" type="button" aria-label="Dejinta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.800"/><path d="M19.400 13.500a1.500 1.500 0 0 0 .3 1.600l.1.100a1.800 1.800 0 1 1-2.500 2.500l-.1-.1a1.500 1.500 0 0 0-1.600-.3 1.500 1.500 0 0 0-.9 1.400V19a1.800 1.800 0 1 1-3.600 0v-.1a1.500 1.500 0 0 0-1-1.400 1.500 1.500 0 0 0-1.600.3l-.1.100a1.800 1.800 0 1 1-2.500-2.500l.1-.1a1.500 1.500 0 0 0 .3-1.600 1.500 1.500 0 0 0-1.400-.9H5a1.800 1.800 0 1 1 0-3.600h.1a1.500 1.500 0 0 0 1.400-1 1.500 1.500 0 0 0-.3-1.600l-.1-.1a1.800 1.800 0 1 1 2.500-2.500l.1.1a1.500 1.500 0 0 0 1.600.3h0a1.500 1.500 0 0 0 .9-1.400V5a1.800 1.800 0 1 1 3.600 0v.1a1.500 1.500 0 0 0 .9 1.400 1.500 1.500 0 0 0 1.600-.3l.1-.1a1.800 1.800 0 1 1 2.500 2.500l-.1.1a1.500 1.500 0 0 0-.3 1.600v0a1.500 1.500 0 0 0 1.400.9H19a1.800 1.800 0 1 1 0 3.600h-.1a1.500 1.500 0 0 0-1.400.9z"/></svg></button>
+</div></nav>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var mode="love",blob=null,hist=[],busy=false;
+ try{hist=JSON.parse(localStorage.getItem("lovely_history")||"[]");if(!Array.isArray(hist))hist=[];}catch(e){hist=[];}
+ function saveHist(){try{localStorage.setItem("lovely_history",JSON.stringify(hist.slice(0,60)));}catch(e){}}
+ function setTheme(v){if(v==="auto"){document.documentElement.removeAttribute("data-theme");}else{document.documentElement.setAttribute("data-theme",v);}try{localStorage.setItem("lovely_theme",v);}catch(e){} if($("themeSelect"))$("themeSelect").value=v;}
+ var savedTheme="dark";try{savedTheme=localStorage.getItem("lovely_theme")||"dark";}catch(e){}setTheme(savedTheme);
+var P={smart:"Waxaad tahay kaaliye caqli leh. Si cad oo kooban uga jawaab.",
+love:"",study:"Waxaad tahay macallin saaxiibtinimo leh. Si fudud u sharax oo tusaale yar bixi.",
+write:"Waxaad tahay qoraa xirfad leh. Qor qoraal qurux badan oo habaysan."};
+function lovePrompt(){var l=$("lv").value;
+var s={macaan:"macaan, naxariis leh oo qoto dheer",waali:"aad iyo aad u waali ah oo jacayl dhaafsiisan, xad-dhaaf macaan ah oo qosol yar leh",qosol:"jacayl oo qosol badan leh oo kaftan macaan ah"}[l];
+return "Waxaad tahay khabiir jawaabo jacayl. Sawirka ama qoraalka chat-ka ayaa lagu siiyay. Akhri fariintii ugu dambaysay, kadibna qor jawaab Af-Soomaali ah oo "+s+". Qor 2-4 jumladood, emoji yar ku dar. Soo celi jawaabta keliya, wax sharaxaad ah ha ku darin."}
+function show(v){["home","chat","hist","set"].forEach(function(k){$("v-"+k).classList.toggle("on",k===v)});if(v==="hist")renderHist();window.scrollTo(0,0);}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){
+document.querySelectorAll("nav button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+var v=b.dataset.v;show(v==="home2"?"chat":v);if(v==="home2")setTimeout(down,50);}});
+try{var sl=localStorage.getItem("lovely_level");if(sl&&$("lv").querySelector('option[value="'+sl+'"]'))$("lv").value=sl}catch(e){}
+$("lv").onchange=function(){try{localStorage.setItem("lovely_level",this.value)}catch(e){}};
+setTimeout(function(){syncChips()},0);
+var auto=false;try{auto=localStorage.getItem("lovely_auto")==="1"}catch(e){}
+function setAuto(v){auto=v;$("sw").setAttribute("aria-checked",v?"true":"false");showOvl(v);$("swTxt").textContent=v?"On · waa shaqaynayaa":"Off · waa joojisan yahay";try{localStorage.setItem("lovely_auto",v?"1":"0")}catch(e){}}
+setAuto(auto);$("sw").onclick=function(){setAuto(!auto)};
+function showOvl(v){$("ov").classList.toggle("on",v);document.body.classList.toggle("ovon",v);$("ovt").style.display="";clearTimeout(window.__ovt);if(v)window.__ovt=setTimeout(function(){$("ovt").style.display="none"},4000);if(!v)$("ovc").classList.remove("on")}
+var OVR={macaan:["Maalintii oo dhan waan kuu fakaray, qalbigaygu wuu ku xasuustay. Aad baad muhiim iigu tahay.","Ma jirto daqiiqad aanan kuu fakarin. Jacaylkaaga ayaa maalintayda macaaneeya."],waali:["Maalintii oo dhan way i dhibtay inaan kaa maqnaado, qalbigaygu adigaa ka buuxa. Daqiiqad aanan kuu fakarin ma jirto, jacaylkaygiiyow.","Waan ku waalanahay, adigaa maskaxdayda iyo qalbigayga qabsaday. Maalin aanan ku arkin ma dhammaato."],qosol:["Kuu fakaray? Haa, ilaa taleefankaygu isku daalay inuu magacaaga muujiyo!","Haddii fakarku lacag ahaan lahaa, waan hodmay maanta. Adigaa i xasuustay mise anaa?"]};
+var ovLv="waali",ovI=0;
+function renderOv(){var a=OVR[ovLv];$("ovr").textContent=a[ovI%a.length];document.querySelectorAll("#ovl button").forEach(function(b){b.classList.toggle("on",b.dataset.l===ovLv)})}
+function sideCard(){var r=$("ovb").getBoundingClientRect();var rt=r.left+r.width/2>innerWidth/2;$("ovc").classList.toggle("r",!rt)}
+function toggleCard(){var c=$("ovc");if(c.classList.contains("on")){c.classList.remove("on");return}sideCard();c.classList.add("on");$("ovt").style.display="none";renderOv()}
+(function(){var b=$("ovb"),sx,sy,ox,oy,mv=false,dn=false;
+b.addEventListener("pointerdown",function(e){dn=true;mv=false;sx=e.clientX;sy=e.clientY;var r=b.getBoundingClientRect();ox=r.left;oy=r.top;try{b.setPointerCapture(e.pointerId)}catch(x){}});
+b.addEventListener("pointermove",function(e){if(!dn)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.abs(dx)+Math.abs(dy)>8)mv=true;if(!mv)return;b.style.right="auto";b.style.left=Math.max(4,Math.min(innerWidth-56,ox+dx))+"px";b.style.top=Math.max(50,Math.min(innerHeight-120,oy+dy))+"px";$("ovt").style.display="none"});
+b.addEventListener("pointerup",function(){if(!dn)return;dn=false;if(mv){var r=b.getBoundingClientRect();b.style.left=(r.left+r.width/2>innerWidth/2)?(innerWidth-62)+"px":"10px";sideCard()}else{toggleCard()}});
+b.addEventListener("pointercancel",function(){dn=false});
+b.addEventListener("click",function(e){if(e.detail===0)toggleCard()});
+var m=document.createElement("button");m.type="button";m.id="ovm";m.setAttribute("aria-label","Beddel meesha kaarka");m.textContent="⇅";$("ovx").parentNode.insertBefore(m,$("ovx"));
+m.onclick=function(){$("ovc").classList.toggle("top")};
+})();
+$("ovx").onclick=function(){$("ovc").classList.remove("on");$("ovt").style.display=""};
+document.querySelectorAll("#ovl button").forEach(function(b){b.onclick=function(){ovLv=b.dataset.l;ovI=0;renderOv()}});
+$("ovmk").onclick=function(){ovI++;renderOv()};
+$("ovcp").onclick=function(){try{navigator.clipboard.writeText($("ovr").textContent)}catch(e){}$("ovcp").textContent="La koobiyeeyay ✓";setTimeout(function(){$("ovcp").textContent="Koobi"},1500)};
+function setBlob(b){blob=b;mode="love";$("im").src=URL.createObjectURL(b);$("th").style.display="block";err("");if(auto)go()}
+$("shot").onclick=function(){$("f").click()};
+if(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia){$("cap").hidden=false;$("cap").onclick=async function(){
+try{var st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});var v=document.createElement("video");v.muted=true;v.srcObject=st;await v.play();await new Promise(function(r){setTimeout(r,400)});
+var c=document.createElement("canvas");var r=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*r);c.height=Math.round(v.videoHeight*r);c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+st.getTracks().forEach(function(t){t.stop()});
+c.toBlob(function(b){if(b)setBlob(b)},"image/jpeg",.85)}catch(e){err("Browser-kan ma ogola qaadista shaashadda. Isticmaal screenshot.")}}}
+function syncChips(){document.querySelectorAll("#lvChips button").forEach(function(b){b.classList.toggle("on",b.dataset.l===$("lv").value)})}
+document.querySelectorAll("#lvChips button").forEach(function(b){b.onclick=function(){$("lv").value=b.dataset.l;try{localStorage.setItem("lovely_level",b.dataset.l)}catch(e){}syncChips()}});
+$("lv").addEventListener("change",syncChips);
+$("themeBtn").onclick=function(){setTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light")};
+ if($("themeSelect"))$("themeSelect").onchange=function(){setTheme(this.value)};
+ if($("clearHist")){var chT=null;$("clearHist").onclick=function(){var b=this;if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Ma hubtaa? Mar kale taabo";chT=setTimeout(function(){delete b.dataset.sure;b.textContent="Tirtir taariikhda"},3000);return}
+clearTimeout(chT);delete b.dataset.sure;hist=[];saveHist();renderHist();b.textContent="La tirtiray ✓";setTimeout(function(){b.textContent="Tirtir taariikhda"},1500)}}
+$("clip").onclick=function(){$("f").click()};
+$("f").onchange=function(){var f=this.files[0];if(!f)return;shrink(f).then(setBlob,function(){err("Sawirka lama akhriyi karo.")});};
+$("rm").onclick=function(){blob=null;$("th").style.display="none";$("f").value="";};
+function shrink(f){return new Promise(function(ok,no){var i=new Image();i.onload=function(){var m=1280,r=Math.min(1,m/Math.max(i.width,i.height));
+var c=document.createElement("canvas");c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+c.toBlob(function(b){b?ok(b):no()},"image/jpeg",.85)};i.onerror=no;i.src=URL.createObjectURL(f)})}
+function err(m){var e=$("err");e.textContent=m;e.style.display=m?"block":"none"}
+async function go(){
+if(busy)return;var q=$("q").value.trim();
+if(!q&&!blob){err("Fadlan qor su’aal ama geli sawirka chat-ka.");return}
+err("");busy=true;$("ask").disabled=true;$("ask").textContent="Waan fiirinayaa...";
+try{
+var sample=await claude.use("sample");
+if(!sample){err("AI hadda ma shaqeynayo. Dib u isku day.");return}
+var opts={modelTier:"default",cache:false};
+var sys=mode==="love"?lovePrompt():P[mode]+" Ku jawaab Af-Soomaali.";
+var inp=sys+"\n\n"+(q?"Qoraalka isticmaalaha: "+q:"Sawirka chat-ka ayaa lagu lifaaqay.");
+if(blob){var lim=await sample.limits();if(lim&&lim.images){opts.images=[blob]}else if(!q){err("Sawirada halkan lama taageero. Qor fariinta.");return}}
+var r=await sample(inp,opts);
+$("rt").textContent=r.text;$("res").style.display="block";$("res").scrollIntoView({behavior:"smooth"});
+hist.unshift({m:mode,t:r.text,at:Date.now()});saveHist();renderHist();
+}catch(e){err(e&&e.code==="rate_limited"?"Aad bay u badan tahay, ku sug yar.":"Wax khalad ah ayaa dhacay. Dib u isku day.")}
+finally{busy=false;$("ask").disabled=false;$("ask").textContent="Weydii AI ➤"}}
+$("ask").onclick=go;$("rg").onclick=go;
+var ch=[],cb=false,cblob=null;
+var CS="Waxaad tahay Lovely, kaaliye AI oo saaxiibtinimo leh oo ku hadla Af-Soomaali. Ka jawaab si cad, edeb leh oo kooban. Haddii la weydiiyo fariimo jacayl, ka dhig kuwo macaan.";
+function bub(r,t){var d=document.createElement("div");d.className="m "+r;d.textContent=t;$("msgs").appendChild(d);return d}
+function down(){window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+function welcome(){if(cb)return;$("msgs").textContent="";ch=[];bub("a","Salaan! Waxaan ahay Lovely 💜 Sideen kaa caawin karaa maanta?");
+var c=document.createElement("div");c.className="chips";c.id="chips";["Ii qor fariin jacayl","Ii sharax casharka","Ii hagaaji qoraalkan"].forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){csend(t)};c.appendChild(b)});$("msgs").appendChild(c)}
+async function csend(t){
+t=(t||$("ci").value).trim();var img=cblob;if((!t&&!img)||cb)return;if(!t)t="Fadlan fiiri sawirkan oo ii jawaab.";cblob=null;$("cth").style.display="none";$("cf").value="";
+var c=$("chips");if(c)c.remove();
+$("ci").value="";$("ci").style.height="";
+var ub=bub("u",t);if(img){var im=document.createElement("img");im.src=URL.createObjectURL(img);im.style.cssText="display:block;max-width:100%;max-height:200px;border-radius:12px;margin-bottom:6px";ub.insertBefore(im,ub.firstChild)}ch.push({role:"user",content:img?t+" (sawir ayaa la lifaaqay)":t});
+var a=bub("a","• • •");cb=true;$("cs").disabled=true;down();
+try{var s=await claude.use("sample");
+if(!s){a.textContent="AI hadda ma shaqeynayo. Dib u isku day.";ch.pop();return}
+var m=ch.map(function(x,i){return i===0?{role:x.role,content:CS+"\n\n"+x.content}:x});
+var o={cache:false,modelTier:"default",onText:function(e){a.textContent=e.text;down()}};
+if(img){var lim=await s.limits();if(lim&&lim.images)o.images=[img];else{m[m.length-1]={role:"user",content:(m.length===1?CS+"\n\n":"")+t+" (Ogeysiis: sawirka lama arki karo, qoraalka keliya ka jawaab.)"}}}
+var r=await s(m,o);
+a.textContent=r.text;ch.push({role:"assistant",content:r.text});hist.unshift({m:"smart",t:r.text,at:Date.now()});saveHist();
+}catch(e){a.textContent=e&&e.code==="rate_limited"?"Aad bay u badan tahay, ku sug yar.":"Wax khalad ah ayaa dhacay. Dib u isku day.";ch.pop()}
+finally{cb=false;$("cs").disabled=false;down()}}
+$("cs").onclick=function(){csend()};
+$("ca").onclick=function(){$("cf").click()};
+$("cf").onchange=function(){var f=this.files[0];if(!f)return;shrink(f).then(function(b){cblob=b;$("cim").src=URL.createObjectURL(b);$("cth").style.display="block"})};
+$("crm").onclick=function(){cblob=null;$("cth").style.display="none";$("cf").value=""};
+$("cc").onclick=welcome;
+$("ci").oninput=function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px"};
+$("ci").onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();csend()}};
+welcome();
+$("cp").onclick=function(){var t=$("rt").textContent;
+function done(m){$("cp").textContent=m;setTimeout(function(){$("cp").textContent="Koobi"},1500)}
+function fb(){try{var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;left:-9999px;opacity:0";document.body.appendChild(a);a.select();var k=document.execCommand("copy");a.remove();done(k?"La koobiyeeyay ✓":"Lama koobiyeyn")}catch(e){done("Lama koobiyeyn")}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done("La koobiyeeyay ✓")},fb)}else fb()};
+function renderHist(){var h=$("hl");h.textContent="";if(!hist.length){var empty=document.createElement("p");empty.className="sub";empty.textContent="Weli jawaab ma jirto. Jawaabaha aad samayso halkan ayay ka muuqan doonaan.";h.appendChild(empty);return;}hist.forEach(function(x){var d=document.createElement("div");d.className="it";var s=document.createElement("small");s.textContent=({smart:"Jawaab Caqli leh",love:"Fariin Jacayl",study:"Waxbarasho",write:"Qoraal"}[x.m]||"Jawaab")+(x.at?" · "+new Date(x.at).toLocaleString():"");var p=document.createElement("div");p.textContent=x.t;d.appendChild(s);d.appendChild(p);h.appendChild(d)})}
+})();
+</script>
+</body>
+</html>

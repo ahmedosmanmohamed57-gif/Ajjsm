@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lovely_bg_dark">#FF0C0B18</color>
+    <color name="lovely_card_dark">#FF1C1B35</color>
+    <color name="lovely_accent">#FF9B75FF</color>
+    <color name="lovely_accent_soft">#FFC9B7FF</color>
+    <color name="lovely_icon_bg">#FF1A1238</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

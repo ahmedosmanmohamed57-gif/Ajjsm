@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">Lovely Answer AI</string>
+    <string name="brand_title">Lovely Answer AI</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Hoy</string>
+    <string name="nav_chat">Sheeko</string>
+    <string name="nav_history">Taariikh</string>
+    <string name="nav_settings">Dejinta</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Salaan, Lovely! ✨</string>
+    <string name="home_question">Sideen kaa caawin karaa maanta?</string>
+    <string name="home_subtitle">Kaaliyahaaga AI ee caqliga leh waa halkan.</string>
+    <string name="ask_box_title">Weydii Lovely wax kasta...</string>
+    <string name="ask_box_placeholder">Halkan ku qor su’aashaada...</string>
+    <string name="ask_button">Weydii AI</string>
+    <string name="ask_loading">Waan fiirinayaa...</string>
+    <string name="attach_image_cd">Geli sawirka chat-ka</string>
+    <string name="remove_image_cd">Ka saar sawirka</string>
+    <string name="reply_header">Jawaabta Lovely</string>
+    <string name="action_copy">Koobi</string>
+    <string name="action_copied">La koobiyeeyay ✓</string>
+    <string name="action_regenerate">Mid kale</string>
+    <string name="error_empty_input">Fadlan qor su’aal ama geli sawirka chat-ka.</string>
+    <string name="error_image_read">Sawirka lama akhriyi karo.</string>
+
+    <!-- Auto-read card -->
+    <string name="section_auto_read">Akhrinta chat-ka</string>
+    <string name="auto_read_title">Akhri chat-ka si toos ah</string>
+    <string name="auto_read_on">On · waa shaqaynayaa</string>
+    <string name="auto_read_off">Off · waa joojisan yahay</string>
+    <string name="btn_pick_screenshot">Geli screenshot-ka chat-ka</string>
+    <string name="auto_read_hint">Marka aad On gasho, screenshot-ka markaad dooratid isla markiiba waa la akhriyaa, jawaabna waa soo baxaysaa. Badhanka sabbeeya ee Lovely sidoo kale wuu soo baxaa.</string>
+
+    <!-- Reply styles -->
+    <string name="section_style">Qaabka jawaabta</string>
+    <string name="level_macaan_short">Macaan 🌸</string>
+    <string name="level_waali_short">Waali 🔥</string>
+    <string name="level_qosol_short">Qosol 😂</string>
+    <string name="level_macaan_plain">Macaan</string>
+    <string name="level_waali_plain">Waali</string>
+    <string name="level_qosol_plain">Qosol</string>
+    <string name="level_macaan_full">Macaan oo naxariis leh 🌸</string>
+    <string name="level_waali_full">Aad u waali ah (waalan jacayl) 🔥</string>
+    <string name="level_qosol_full">Jacayl qosol leh 😂</string>
+
+    <!-- Placeholder / Firebase Notice -->
+    <string name="sample_notice_short">Tusaale · AI toos ah wuxuu u baahan yahay Firebase</string>
+    <string name="sample_notice_banner">Jawaabaha hadda waa tusaalayaal — AI-ga tooska ah wuxuu u baahan yahay Firebase.</string>
+    <string name="settings_ai_info_title">Xaaladda AI-ga</string>
+    <string name="settings_ai_info_body">App-kan hadda wuxuu muujinayaa jawaabo tusaale ah oo Af-Soomaali ah sababtoo ah Firebase lama shidin. Marka Firebase AI Logic la furo, jawaabaha tooska ah ee Gemini way shaqaynayaan.</string>
+
+    <!-- Chat -->
+    <string name="chat_name">Lovely</string>
+    <string name="chat_online">● Online</string>
+    <string name="chat_clear">Nadiifi</string>
+    <string name="chat_placeholder">Qor fariin ama geli sawir...</string>
+    <string name="chat_send_cd">Dir</string>
+    <string name="chat_welcome">Salaan! Waxaan ahay Lovely 💜 Sideen kaa caawin karaa maanta?</string>
+    <string name="chip_love_msg">Ii qor fariin jacayl</string>
+    <string name="chip_explain_lesson">Ii sharax casharka</string>
+    <string name="chip_improve_text">Ii hagaaji qoraalkan</string>
+
+    <!-- History -->
+    <string name="history_title">Taariikh</string>
+    <string name="history_empty_title">Weli jawaab ma jirto</string>
+    <string name="history_empty_body">Jawaabaha aad samayso halkan ayay ka muuqan doonaan.</string>
+    <string name="history_delete_cd">Tirtir fariintan</string>
+    <string name="cat_love">Fariin Jacayl</string>
+    <string name="cat_smart">Jawaab Caqli leh</string>
+    <string name="cat_study">Waxbarasho</string>
+    <string name="cat_write">Qoraal</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Dejinta</string>
+    <string name="settings_level_title">Heerka jawaabta jacaylka</string>
+    <string name="settings_theme_title">Muuqaalka</string>
+    <string name="theme_dark">Mugdi 🌙</string>
+    <string name="theme_light">Iftiin ☀️</string>
+    <string name="theme_auto">Otomaatig</string>
+    <string name="theme_toggle_cd">Beddel muuqaalka</string>
+    <string name="settings_history_title">Taariikhda</string>
+    <string name="btn_clear_history">Tirtir taariikhda</string>
+    <string name="btn_clear_history_confirm">Ma hubtaa? Mar kale taabo</string>
+    <string name="btn_clear_history_done">La tirtiray ✓</string>
+
+    <!-- Floating Overlay -->
+    <string name="overlay_pill">Lovely On · fiirinaya</string>
+    <string name="overlay_hint">Taabo si aad jawaab u hesho</string>
+    <string name="overlay_card_title">Jawaabta Lovely</string>
+    <string name="overlay_on_badge">ON</string>
+    <string name="overlay_close_cd">Xidh</string>
+    <string name="overlay_flip_cd">Beddel meesha kaarka</string>
+    <string name="overlay_fab_cd">Lovely On, taabo si aad jawaab u hesho</string>
+
+    <!-- Content descriptions -->
+    <string name="avatar_cd">Astaanta Lovely</string>
+    <string name="selected_image_cd">Sawirka la doortay</string>
+    <string name="hero_banner_cd">Qurxinta Lovely Answer AI</string>
+</resources>
